@@ -20,3 +20,6 @@ userdebug_or_eng(`
 # Touchscreen
 type proc_touchpanel, fs_type, sysfs_type, proc_type;
 
+
+# 6.18 port: the MSS remoteproc's sysfs directory (state, firmware)
+type sysfs_mss_remoteproc, sysfs_type, fs_type;

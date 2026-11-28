@@ -186,7 +186,7 @@ persist.timed.enable=true
 
 # USB
 sys.usb.mtp.batchcancel=1
-vendor.usb.controller=7000000.dwc3
+vendor.usb.controller=7000000.usb
 vendor.usb.device=7000000.ssusb
 vendor.usb.diag.func.name=diag
 vendor.usb.dpl.inst.name=dpl

@@ -21,13 +21,21 @@ TARGET_2ND_CPU_VARIANT := cortex-a53
 
 # Kernel
 BOARD_KERNEL_BASE := 0x80000000
+# The 6.18 port kernel: the eMMC controller is under soc@0, firmware that
+# probes need before /vendor mounts is in the boot ramdisk, and the kernel
+# does not turn the bootloader's skip_initramfs into a normal boot, so
+# force_normal_boot is set here (this also makes recovery boot Android).
 BOARD_KERNEL_CMDLINE += \
     androidboot.hardware=qcom \
-    msm_rtb.filter=0x237 \
-    ehci-hcd.park=3 \
     androidboot.bootdevice=7824900.sdhci \
+    androidboot.boot_devices=soc@0/7824900.sdhci \
+    androidboot.force_normal_boot=1 \
     loop.max_part=7 \
-    androidboot.boot_devices=soc/7824900.sdhci
+    firmware_class.path=/lib/firmware,/vendor/firmware,/vendor/firmware_mnt/image \
+    mdss_mdp_cold_boot=1 \
+    printk.devkmsg=on \
+    pstore.backend=ramoops \
+    ramoops.reset_capture=1
 
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_KERNEL_PAGESIZE :=  2048

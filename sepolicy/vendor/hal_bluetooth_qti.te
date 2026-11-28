@@ -1,0 +1,2 @@
+# 6.18: the HAL creates a qipcrtr socket while it initialises.
+allow hal_bluetooth_qti self:qipcrtr_socket create;

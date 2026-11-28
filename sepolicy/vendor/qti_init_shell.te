@@ -6,3 +6,9 @@ allow qti_init_shell bluetooth_data_file:file r_file_perms;
 
 allow qti_init_shell sysfs:file write;
 allow qti_init_shell sysfs_mmc_host:file write;
+
+# 6.18 port: init.qcom.mss.sh starts the modem through its remoteproc state.
+allow qti_init_shell sysfs_mss_remoteproc:dir r_dir_perms;
+allow qti_init_shell sysfs_mss_remoteproc:file rw_file_perms;
+allow qti_init_shell firmware_file:dir r_dir_perms;
+allow qti_init_shell firmware_file:file getattr;

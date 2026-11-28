@@ -82,3 +82,26 @@ genfscon sysfs /devices/platform/soc/soc:qcom,kgsl-hyp/wakeup                   
 genfscon sysfs /devices/platform/soc/soc:smp2p-adsp/wakeup                                                             u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:smp2p-modem/wakeup                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:smp2p-wcnss/wakeup                                                            u:object_r:sysfs_wakeup:s0
+
+# 6.18 port kernel: the nodes below sit under soc@0 (or per device) where
+# the 4.19 kernel had soc/ (or one shared directory), so the 4.19 rules
+# above do not match them. A literal path is a prefix match.
+genfscon sysfs /devices/platform/soc@0/1c00000.gpu/kgsl/kgsl-3d0                         u:object_r:sysfs_kgsl:s0
+genfscon sysfs /devices/platform/soc@0/f2d00000.qcom,rmtfs_sharedmem/uio                 u:object_r:sysfs_uio_file:s0
+genfscon sysfs /devices/platform/soc@0/1d00000.qcom,vidc/video4linux                     u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/1b0c000.qcom,cci/video4linux                      u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc@0/78b6000.i2c/i2c-2/2-0045/leds                     u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/leds/leds                                               u:object_r:sysfs_leds:s0
+# Per-device wakeup statistics (6.18 has them under each device; 4.19 had
+# /sys/devices/virtual/wakeup). system_suspend must read them, or the
+# checkpoint commit fails and the phone reboots.
+genfscon sysfs /devices/platform/soc@0/c200000.remoteproc/wakeup                         u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-00/200f000.spmi:pmic@0:pon@800/200f000.spmi:pmic@0:pon@800:pwrkey/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-00/200f000.spmi:pmic@0:pon@800/200f000.spmi:pmic@0:pon@800:resin/wakeup  u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-00/200f000.spmi:pmic@0:rtc@6000/rtc/rtc0/alarmtimer.0.auto/wakeup      u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-00/200f000.spmi:pmic@0:rtc@6000/wakeup                                  u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-01/200f000.spmi:pmic@1:anlg-cdc@f000/msm_digital_codec/wakeup           u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-01/200f000.spmi:pmic@1:anlg-cdc@f000/wakeup                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,fg/wakeup                                   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,qpnp-smbcharger/wakeup                      u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/4080000.remoteproc/remoteproc                     u:object_r:sysfs_mss_remoteproc:s0

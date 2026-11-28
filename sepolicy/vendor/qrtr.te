@@ -1,0 +1,3 @@
+# 6.18: qrtr_port_assign() requires CAP_NET_ADMIN for the name-service
+# port below QRTR_MIN_EPH_SOCKET; the service definition grants it too.
+allow qrtr self:capability net_admin;

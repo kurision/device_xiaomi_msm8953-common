@@ -1,1 +1,9 @@
 allow kernel kernel:capability { kill };
+
+# 6.18 checks system:firmware_load against the file being loaded. The GPU
+# firmware is vendor_file on /vendor; the MSS images are firmware_file on
+# /vendor/firmware_mnt.
+allow kernel vendor_file:system firmware_load;
+allow kernel firmware_file:system firmware_load;
+# request_firmware() reads the MSS images with the kernel's credentials.
+allow kernel firmware_file:file { open read getattr };

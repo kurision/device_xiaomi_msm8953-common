@@ -257,6 +257,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     init.class_main.sh \
+    init.qcom.mss.sh \
     init.qcom.sh \
     init.qcom.post_boot.sh
 
