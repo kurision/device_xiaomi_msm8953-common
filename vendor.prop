@@ -101,7 +101,13 @@ ro.surface_flinger.max_virtual_display_dimension=4096
 ro.vendor.display.cabl=2
 vendor.display.disable_skip_validate=1
 vendor.display.enable_default_color_mode=1
-vendor.gralloc.enable_fb_ubwc=1
+# 6.18 port: no UBWC. With compressed buffers every layer was GPU
+# composed and the screen flashed blue/cyan for a frame or two on large
+# changes (shade over the app drawer, PIN keypad); linear buffers go back
+# to hardware overlays and the flash stops. Revisit once the KGSL/MDSS UBWC
+# setup on 6.18 is checked.
+vendor.gralloc.disable_ubwc=1
+vendor.gralloc.enable_fb_ubwc=0
 
 # DRM
 drm.service.enabled=true
