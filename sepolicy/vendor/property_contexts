@@ -36,3 +36,6 @@ persist.audio.dirac.       u:object_r:dirac_prop:s0
 # Thermal engine
 persist.sys.thermal.            u:object_r:thermal_engine_prop:s0
 sys.thermal.                    u:object_r:thermal_engine_prop:s0
+
+# HWUI partial-update damage alignment (frameworks/base patch); read by every app
+ro.hwui.damage_align    u:object_r:graphics_config_prop:s0 exact int
