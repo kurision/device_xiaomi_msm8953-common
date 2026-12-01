@@ -151,7 +151,11 @@ ro.vendor.extension_library=libqti-perfd-client.so
 # Network manager daemon
 ro.vendor.use_data_netmgrd=true
 persist.data.netmgrd.qos.enable=true
-persist.vendor.data.mode=concurrent
+# Not "concurrent"/"tethered": init.class_main.sh then skips vendor.dataqti
+# and vendor.dataadpl (USB tethered rmnet). The 6.18 kernel has no CAF USB
+# rmnet gadget (/dev/rmnet_ctrl), so dataqti exits 255 forever. Only
+# init.class_main.sh and netmgrd.rc read this ("disabled" stops netmgrd).
+persist.vendor.data.mode=embedded
 
 # Radio
 DEVICE_PROVISIONED=1
