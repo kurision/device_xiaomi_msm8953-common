@@ -249,7 +249,6 @@ PRODUCT_PACKAGES += \
 
 # Ramdisk
 PRODUCT_PACKAGES += \
-    fstab.zram \
     init.qcom.rc \
     init.recovery.qcom.rc \
     init.target.rc \

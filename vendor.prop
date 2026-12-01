@@ -205,3 +205,16 @@ zygote.critical_window.minute=10
 
 # Fwk detect
 ro.vendor.qti.va_odm.support=1
+
+# zram: set up by AOSP mmd (not swapon_all): 4 GiB lz4, with idle pages
+# recompressed to zstd. threshold 0: this kernel rejects a recompressed
+# page unless it is smaller than the threshold, which skipped nearly all.
+mmd.zram.enabled=true
+mmd.zram.size=4294967296
+mmd.zram.comp_algorithm=lz4
+mmd.zram.device_priority=10
+mmd.zram.recompression.enabled=true
+mmd.zram.recompression.algorithm=zstd
+mmd.zram.recompression.threshold_bytes=0
+mmd.zram.recompression.min_idle_seconds=600
+mmd.zram.recompression.max_idle_seconds=600
