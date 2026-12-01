@@ -37,6 +37,15 @@ BOARD_KERNEL_CMDLINE += \
     pstore.backend=ramoops \
     ramoops.reset_capture=1
 
+# Turn a soft lockup or a hung task into a panic. The kernel already panics
+# on oops and hard lockup and reboots at once (PANIC_TIMEOUT=-1), so a hang
+# then reboots too: ramoops keeps the log, and the bootloader counts the
+# failed boot against the slot instead of the phone staying on a black
+# screen.
+BOARD_KERNEL_CMDLINE += \
+    softlockup_panic=1 \
+    hung_task_panic=1
+
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_KERNEL_PAGESIZE :=  2048
 BOARD_MKBOOTIMG_ARGS := --ramdisk_offset 0x01000000 --tags_offset 0x00000100
