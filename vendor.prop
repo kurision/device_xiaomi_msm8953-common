@@ -2,7 +2,6 @@
 af.fast_track_multiplier=1
 audio.chk.cal.us=0
 audio.deep_buffer.media=true
-audio.offload.disable=false
 audio.offload.min.duration.secs=30
 audio.offload.video=true
 persist.vendor.audio.hw.binder.size_kbyte=1024
@@ -63,7 +62,6 @@ camera.display.umax=1920x1080
 camera.hal1.packagelist=com.skype.raider,com.google.android.talk
 camera.lowpower.record.enable=1
 media.camera.ts.monotonic=1
-persist.camera.isp.clock.optmz=0
 persist.camera.stats.test=5
 persist.vendor.qti.telephony.vt_cam_interface=1
 vidc.enc.dcvs.extra-buff-count=2

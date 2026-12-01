@@ -39,3 +39,7 @@ sys.thermal.                    u:object_r:thermal_engine_prop:s0
 
 # HWUI partial-update damage alignment (frameworks/base patch); read by every app
 ro.hwui.damage_align    u:object_r:graphics_config_prop:s0 exact int
+
+# Set from vendor.prop / vendor rc
+persist.vendor.btstack.enable.splita2dp u:object_r:vendor_bluetooth_prop:s0
+persist.env.fastdorm.enabled            u:object_r:vendor_radio_prop:s0
