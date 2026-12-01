@@ -506,7 +506,6 @@ vendor/radio/qcril_database/qcril.db|f51df17ac3bf25a225e3ba15c830b1d0d2bf4e85
 
 # Radio - IMS - from LA.UM.9.6.3.r1-06200-89xx.0
 system_ext/app/imssettings/imssettings.apk|f2ccb6c22af9eaa6c16c9110db2ebe0850b0dc42
-system_ext/app/uceShimService/uceShimService.apk|a8749bd685398ff0f76c2f86e192bcf63460b7dd
 system_ext/lib/libdiag_system.so|acda073da9a8afce26b4f2af12a120f26ce51213
 system_ext/lib64/lib-imscamera.so|49ead972646b09d700556d63676673b3e8af2036|e01f1c91745d9550d181e5b4c6954ca31c749b4c
 system_ext/lib64/lib-imsvideocodec.so|bf0f9972fb362b70adbe15d6a04aa73dca7d6556|5952682099b78ac0d5de7022a11f66ee4ba0b7a4
