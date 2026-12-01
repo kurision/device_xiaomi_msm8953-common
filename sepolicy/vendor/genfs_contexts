@@ -105,3 +105,27 @@ genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-01/200f000.spmi:pmi
 genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,fg/wakeup                                   u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,qpnp-smbcharger/wakeup                      u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/4080000.remoteproc/remoteproc                     u:object_r:sysfs_mss_remoteproc:s0
+
+# 6.18 port kernel: the SoC node is soc@0 and many nodes were renamed
+# (200f000.spmi:pmic@2:..., 1c00000.gpu, *.remoteproc), so none of the
+# 4.19 paths above match. Labels follow what the 4.19 rules gave the same
+# nodes; paths are taken from a running 6.18 boot.
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,qpnp-smbcharger/power_supply/battery          u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,qpnp-smbcharger/power_supply/battery/wakeup   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,qpnp-smbcharger/power_supply/usb              u:object_r:sysfs_usb_supply:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,qpnp-smbcharger/power_supply/usb/wakeup       u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,qpnp-smbcharger/extcon                        u:object_r:sysfs_extcon:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,fg/power_supply/bms              u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,fg/power_supply/bms/wakeup       u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/1a00000.qcom,mdss_mdp/1a00000.qcom,mdss_mdp:qcom,mdss_fb_primary/leds/lcd-backlight u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc@0/1a00000.qcom,mdss_mdp/caps     u:object_r:sysfs_graphics:s0
+genfscon sysfs /devices/platform/leds/leds/button-backlight u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc@0/1c00000.gpu/kgsl/kgsl-3d0/gpu_model u:object_r:sysfs_kgsl_gpu_model:s0
+genfscon sysfs /devices/platform/soc@0/4080000.remoteproc/subsys0/name u:object_r:sysfs_ssr:s0
+genfscon sysfs /devices/platform/soc@0/c200000.remoteproc/subsys1/name u:object_r:sysfs_ssr:s0
+genfscon sysfs /devices/platform/soc@0/a204000.remoteproc/subsys2/name u:object_r:sysfs_ssr:s0
+genfscon sysfs /devices/platform/soc@0/7824900.sdhci/mmc_host/mmc0/mmc0:0001/block/mmcblk0 u:object_r:sysfs_mmc_host:s0
+genfscon sysfs /devices/platform/soc@0/70f8800.usb/7000000.usb/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/1b0c000.qcom,cci/1b0c000.qcom,cci:qcom,camera@0/video4linux/video1/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/1b0c000.qcom,cci/1b0c000.qcom,cci:qcom,camera@1/video4linux/video2/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/1b0c000.qcom,cci/1b0c000.qcom,cci:qcom,camera@2/video4linux/video3/wakeup u:object_r:sysfs_wakeup:s0
