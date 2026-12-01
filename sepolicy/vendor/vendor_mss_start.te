@@ -1,0 +1,13 @@
+# init.qcom.mss.sh: starts the modem through the remoteproc state attribute
+# once the MSS firmware is mounted (the 6.18 MSS driver leaves auto_boot off).
+type vendor_mss_start, domain;
+type vendor_mss_start_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_mss_start)
+
+allow vendor_mss_start vendor_shell_exec:file rx_file_perms;
+allow vendor_mss_start vendor_toolbox_exec:file rx_file_perms;
+allow vendor_mss_start firmware_file:dir r_dir_perms;
+allow vendor_mss_start firmware_file:file getattr;
+allow vendor_mss_start sysfs:dir r_dir_perms;
+allow vendor_mss_start sysfs_mss_remoteproc:dir r_dir_perms;
+allow vendor_mss_start sysfs_mss_remoteproc:file rw_file_perms;
