@@ -1,0 +1,2 @@
+# The GNSS app reads /system/etc/hosts; it resolves fine without it.
+dontaudit location system_file:file r_file_perms;

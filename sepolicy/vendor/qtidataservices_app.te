@@ -1,0 +1,2 @@
+# Probes data properties; mobile data is not available on the 6.18 port.
+dontaudit qtidataservices_app vendor_default_prop:file r_file_perms;
