@@ -406,6 +406,15 @@ service vendor.qrtr-ns /vendor/bin/qrtr-ns -f
     # 6.18: binding the name-service port needs CAP_NET_ADMIN
     capabilities NET_BIND_SERVICE NET_ADMIN
 
+# The sensor HAL is class hal, which init.rc starts at boot before class
+# core. It asks for the DSP's sensor list once, through qrtr-ns and
+# sensors.qti; started together with them, it asked first, got an empty
+# list, and Android saw no sensors at all. Start both at post-fs-data,
+# a few seconds ahead of the HAL.
+on post-fs-data
+    start vendor.qrtr-ns
+    start vendor.sensors.qti
+
 service irsc_util /vendor/bin/irsc_util "/vendor/etc/sec_config"
     class core
     user root
