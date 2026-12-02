@@ -263,3 +263,9 @@ on property:sys.boot_completed=1
     write /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor schedutil
     # lower vfs cache pressure
     write /proc/sys/vm/vfs_cache_pressure 10
+
+# No serial console: the kernel console is ttynull, so the userdebug
+# console shell that init.rc starts here would only hold a root shell on an
+# unused /dev/console. This trigger runs after init.rc's, so it wins.
+on init && property:ro.debuggable=1
+    stop console
