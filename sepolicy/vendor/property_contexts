@@ -33,6 +33,8 @@ ro.hwversion                    u:object_r:vendor_audio_prop:s0 exact string
 
 # Data / Telephony
 persist.vendor.data.            u:object_r:vendor_radio_prop:s0
+# MWQEM switch, read by dpmserviceapp (vendor_dataservice_app) and cnd
+persist.vendor.mwqem.           u:object_r:vendor_cnd_vendor_prop:s0
 
 # Dirac
 persist.audio.dirac.       u:object_r:dirac_prop:s0
