@@ -5,3 +5,9 @@ get_prop(system_app, qemu_hw_prop)
 dontaudit system_app system_suspend_control_service:service_manager find;
 dontaudit system_app system_suspend_control_internal_service:service_manager find;
 dontaudit system_app tracingproxy_service:service_manager find;
+
+# Settings and Lineage parts (system_app) talk to the audio HAL
+hal_client_domain(system_app, hal_audio)
+
+# Settings reads zram stats; the platform already dontaudits the dir search
+dontaudit system_app sysfs_zram:file r_file_perms;
