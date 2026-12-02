@@ -20,3 +20,11 @@ dontaudit kernel device:{ chr_file blk_file } { create setattr unlink };
 # GPU (a530_pm4.fw) and camera (cpp_firmware) firmware from /vendor/firmware,
 # requested by surfaceflinger and mm-qcamera-daemon
 allow kernel vendor_firmware_file:system firmware_load;
+
+# Booting into a freshly installed Virtual A/B update: second-stage init hands
+# the snapshots over to snapuserd while it still runs in the kernel domain.
+# It reads the snapshot state in /metadata/ota and looks for ublk-control under
+# /sys/devices/virtual/misc, which genfs_contexts labels sysfs_wakeup.
+allow kernel ota_metadata_file:dir search;
+allow kernel ota_metadata_file:file r_file_perms;
+allow kernel sysfs_wakeup:dir search;
