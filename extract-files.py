@@ -54,6 +54,15 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcutils_shim.so'),
     ('system_ext/lib64/lib-imscamera.so', 'system_ext/lib64/lib-imsvideocodec.so'): blob_fixup()
         .add_needed('libgui_shim.so'),
+    # netmgrd picks the upstream rmnet rtnetlink path only for kernel
+    # 4.19+ or 5.x and falls back to the CAF rmnet_data netlink (protocol
+    # 31) for anything else, so on 6.x it never links rmnet_data*. Make the
+    # "major == '5'" test "major >= '5'" (b.ne -> b.lo).
+    'vendor/bin/netmgrd': blob_fixup()
+        .binary_regex_replace(
+            bytes.fromhex('1fd10071000c00541fd5007141180054'),
+            bytes.fromhex('1fd10071000c00541fd5007143180054'),
+        ),
     'vendor/bin/pm-service': blob_fixup()
         .replace_needed('libutils.so', 'libutils-v33.so'),
     ('vendor/etc/data/dsi_config.xml', 'vendor/etc/data/netmgr_config.xml'): blob_fixup()
