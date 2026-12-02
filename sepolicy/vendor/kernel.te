@@ -16,3 +16,7 @@ allow kernel vendor_file:file { open read getattr };
 # proper labels). Its writes there are harmless; keep them out of the log.
 dontaudit kernel device:dir { write add_name remove_name };
 dontaudit kernel device:{ chr_file blk_file } { create setattr unlink };
+
+# GPU (a530_pm4.fw) and camera (cpp_firmware) firmware from /vendor/firmware,
+# requested by surfaceflinger and mm-qcamera-daemon
+allow kernel vendor_firmware_file:system firmware_load;
