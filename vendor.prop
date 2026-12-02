@@ -137,6 +137,10 @@ vendor.vidc.enc.disable.pq=true
 vendor.vidc.enc.disable_bframes=1
 vendor.video.disable.ubwc=1
 
+# Incremental FS: the kernel has CONFIG_INCREMENTAL_FS; lets Play and
+# adb install --incremental stream large apps while installing.
+ro.incremental.enable=yes
+
 # Memory optimizations
 ro.vendor.qti.sys.fw.bservice_enable=true
 
