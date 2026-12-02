@@ -52,7 +52,6 @@ bluetooth.profile.sap.server.enabled?=true
 bluetooth.sco.disable_enhanced_connection=true
 persist.vendor.btstack.enable.splita2dp=false
 qcom.bluetooth.soc=smd
-ro.bluetooth.hfp.ver=1.7
 ro.qualcomm.bt.hci_transport=smd
 
 # Camera
