@@ -44,6 +44,12 @@ on init
     write /config/usb_gadget/g1/os_desc/qw_sign "MSFT100"
     setprop sys.usb.configfs 1
 
+# The bootloader does not pass androidboot.usbcontroller, and recovery does
+# not read vendor.prop (vendor.usb.controller=7000000.usb), so without a
+# default the gadget is bound to an empty UDC and adb never appears.
+on init
+    setprop sys.usb.controller 7000000.usb
+
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
 
