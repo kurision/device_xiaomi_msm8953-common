@@ -2,6 +2,10 @@ sys.listeners.registered   u:object_r:vendor_tee_listener_prop:s0
 sys.post_boot.parsed       u:object_r:vendor_mpctl_prop:s0
 persist.net.doxlat         u:object_r:vendor_xlat_prop:s0
 camera.dual.mode           u:object_r:camera_prop:s0
+camera.display.            u:object_r:camera_prop:s0
+camera.hal1.packagelist    u:object_r:camera_prop:s0
+camera.lowpower.record.enable u:object_r:camera_prop:s0
+media.camera.ts.monotonic  u:object_r:camera_prop:s0
 persist.camera.            u:object_r:camera_prop:s0
 persist.vendor.camera.     u:object_r:camera_prop:s0
 vendor.camera.             u:object_r:camera_prop:s0
