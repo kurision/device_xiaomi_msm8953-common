@@ -1,0 +1,4 @@
+# Perfetto reads the statsd atom list for atom names; the platform policy
+# does not grant it. Without it atoms show as numbers.
+dontaudit traced statsd_atoms_list_file:dir search;
+dontaudit traced statsd_atoms_list_file:file r_file_perms;

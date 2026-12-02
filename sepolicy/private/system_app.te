@@ -1,2 +1,7 @@
 # Allow system_app to read emulator properties
 get_prop(system_app, qemu_hw_prop)
+
+# Settings looks these up by name without using them
+dontaudit system_app system_suspend_control_service:service_manager find;
+dontaudit system_app system_suspend_control_internal_service:service_manager find;
+dontaudit system_app tracingproxy_service:service_manager find;
