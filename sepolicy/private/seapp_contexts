@@ -1,2 +1,12 @@
 user=radio seinfo=platform name=com.qti.dpmserviceapp domain=vendor_dataservice_app type=radio_data_file
 user=_app isPrivApp=true name=com.android.systemui domain=platform_app type=app_data_file levelFrom=user
+# Fallbacks for platform/mainline apps whose seinfo resolves to "default"
+# (prebuilt or differently signed modules). Vendor seapp_contexts may only
+# hold name= entries (Treble labeling check), so they live here.
+user=network_stack seinfo=default domain=network_stack type=radio_data_file
+user=network_stack domain=network_stack type=radio_data_file
+user=radio seinfo=default domain=radio type=radio_data_file
+user=system seinfo=default domain=system_app type=system_app_data_file
+user=bluetooth seinfo=default domain=bluetooth type=bluetooth_data_file
+user=nfc seinfo=default domain=nfc type=nfc_data_file
+user=secure_element seinfo=default domain=secure_element levelFrom=all
