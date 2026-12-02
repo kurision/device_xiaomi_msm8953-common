@@ -43,4 +43,5 @@ ro.hwui.damage_align    u:object_r:graphics_config_prop:s0 exact int
 # Set from vendor.prop / vendor rc
 persist.vendor.btstack.enable.splita2dp u:object_r:vendor_bluetooth_prop:s0
 qcom.bluetooth.soc                      u:object_r:vendor_bluetooth_prop:s0
+ro.qualcomm.bt.hci_transport            u:object_r:vendor_bluetooth_prop:s0
 persist.env.fastdorm.enabled            u:object_r:vendor_radio_prop:s0
