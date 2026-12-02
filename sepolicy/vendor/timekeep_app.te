@@ -12,3 +12,7 @@ allow vendor_timekeep_app vendor_time_data_file:file create_file_perms;
 r_dir_file(vendor_timekeep_app, sysfs_rtc)
 
 set_prop(vendor_timekeep_app, vendor_timekeep_prop)
+
+# Framework services every app looks up at start (gpu, netstats,
+# content_capture, ...)
+allow vendor_timekeep_app app_api_service:service_manager find;
