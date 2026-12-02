@@ -26,12 +26,17 @@ persist.vendor.bt.address       u:object_r:vendor_bluetooth_prop:s0
 
 # Audio
 audio.chk.cal.us                u:object_r:vendor_audio_prop:s0
+# Read (unset) by audio.primary.msm8953.so and by libdirac.so in the audio
+# HAL; unlabelled they fall back to default_prop, which the HAL may not read.
+audio.nat.codec.enabled         u:object_r:vendor_audio_prop:s0
+ro.hwversion                    u:object_r:vendor_audio_prop:s0 exact string
 
 # Data / Telephony
 persist.vendor.data.            u:object_r:vendor_radio_prop:s0
 
 # Dirac
 persist.audio.dirac.       u:object_r:dirac_prop:s0
+audio.dirac.               u:object_r:dirac_prop:s0
 
 # Thermal engine
 persist.sys.thermal.            u:object_r:thermal_engine_prop:s0
