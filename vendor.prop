@@ -163,7 +163,7 @@ vendor.service.qti.ims.enabled=1
 
 # SoC
 ro.soc.manufacturer=Qualcomm
-ro.soc.model=SDM450
+ro.soc.model=MSM8953
 
 # USB
 sys.usb.mtp.batchcancel=1
