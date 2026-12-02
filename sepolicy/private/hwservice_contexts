@@ -1,0 +1,3 @@
+# surfaceflinger registers LineageOS's copy of the display service
+# (register_displayservice in msm8953.mk); label it like the AOSP one.
+lineage.frameworks.displayservice::IDisplayService u:object_r:fwk_display_hwservice:s0

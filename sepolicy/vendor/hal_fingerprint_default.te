@@ -36,3 +36,6 @@ allow hal_fingerprint_default system_data_root_file:file r_file_perms;
 
 r_dir_file(hal_fingerprint_default, sysfs_leds)
 r_dir_file(hal_fingerprint_default, sysfs_battery_supply)
+
+# The Goodix HAL reads the RTC (/sys/class/rtc/rtc0) for its timestamps.
+r_dir_file(hal_fingerprint_default, sysfs_rtc)
