@@ -6,10 +6,9 @@ soong_namespace {
 
 cc_binary {
     name: "android.hardware.sensors@1.0-service.msm8953",
-    stem: "android.hardware.sensors@1.0-service",
     vendor: true,
     relative_install_path: "hw",
-    init_rc: ["sensors/android.hardware.sensors@1.0-service.rc"],
+    init_rc: ["sensors/android.hardware.sensors@1.0-service.msm8953.rc"],
     srcs: ["sensors/service.cpp"],
     shared_libs: [
         "android.hardware.sensors@1.0",
