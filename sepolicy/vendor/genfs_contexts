@@ -104,6 +104,9 @@ genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-01/200f000.spmi:pmi
 genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-01/200f000.spmi:pmic@1:anlg-cdc@f000/wakeup                             u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,fg/wakeup                                   u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/200f000.spmi/spmi-0/0-02/200f000.spmi:pmic@2:qcom,qpnp-smbcharger/wakeup                      u:object_r:sysfs_wakeup:s0
+# The touchscreen (edt_ft5x06 at i2c-3 0x38) registers its wakeup source only
+# when double-tap-to-wake arms it at screen off, so it is created at runtime.
+genfscon sysfs /devices/platform/soc@0/78b7000.i2c/i2c-3/3-0038/wakeup                     u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/4080000.remoteproc/remoteproc                     u:object_r:sysfs_mss_remoteproc:s0
 
 # 6.18 port kernel: the SoC node is soc@0 and many nodes were renamed
