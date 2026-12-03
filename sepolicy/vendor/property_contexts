@@ -59,3 +59,8 @@ persist.vendor.btstack.enable.splita2dp u:object_r:vendor_bluetooth_prop:s0
 qcom.bluetooth.soc                      u:object_r:vendor_bluetooth_prop:s0
 ro.qualcomm.bt.hci_transport            u:object_r:vendor_bluetooth_prop:s0
 persist.env.fastdorm.enabled            u:object_r:vendor_radio_prop:s0
+
+# Perf client library path, read by every vendor process that loads
+# libqti-perfd-client (camera HAL and daemon, composer, mediacodec,
+# thermal-engine); vendor_default_prop is readable by all vendor domains
+ro.vendor.extension_library     u:object_r:vendor_default_prop:s0 exact string
