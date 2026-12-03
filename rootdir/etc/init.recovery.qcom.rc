@@ -50,6 +50,12 @@ on init
 on init
     setprop sys.usb.controller 7000000.usb
 
+# Same as the platform init.rc for Android: the GPU and display driver threads
+# idle in uninterruptible waits, and with hung_task_panic=1 on the cmdline the
+# hung-task watchdog would panic the phone two minutes into recovery (mid-sideload).
+on init
+    write /proc/sys/kernel/hung_task_timeout_secs 0
+
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
 
