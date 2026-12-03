@@ -1,0 +1,5 @@
+# adb_root's binder threads load the vendor copies of libbase, libc++,
+# libcutils and libutils through the SP-HAL namespace. The platform policy
+# grants same_process_hal_file to non-core domains and to core domains one
+# by one; Lineage's adbroot domain was never given it.
+allow adbroot same_process_hal_file:file { execute read open getattr map };
