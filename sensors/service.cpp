@@ -26,7 +26,7 @@ android::status_t registerSensors(
     }
 
     bool hasSensors = false;
-    auto status = sensors->getSensorsList([&](const auto& list) { hasSensors = !list.empty(); });
+    auto status = sensors->getSensorsList([&](const auto& list) { hasSensors = list.size() != 0; });
     if (!status.isOk()) {
         LOG(ERROR) << "Unable to read the sensor list: " << status.description();
         return android::UNKNOWN_ERROR;
