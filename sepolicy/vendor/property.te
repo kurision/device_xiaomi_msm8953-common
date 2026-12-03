@@ -4,6 +4,9 @@ system_public_prop(dirac_prop)
 # Fingerprint
 vendor_restricted_prop(vendor_fp_prop)
 
+# Sensor HAL startup
+vendor_internal_prop(vendor_sensors_hal_retry_prop)
+
 # Time
 vendor_internal_prop(vendor_timekeep_prop)
 

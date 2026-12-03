@@ -4,6 +4,21 @@ soong_namespace {
     ],
 }
 
+cc_binary {
+    name: "android.hardware.sensors@1.0-service.msm8953",
+    stem: "android.hardware.sensors@1.0-service",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["sensors/android.hardware.sensors@1.0-service.rc"],
+    srcs: ["sensors/service.cpp"],
+    shared_libs: [
+        "android.hardware.sensors@1.0",
+        "libbase",
+        "libhidlbase",
+        "libutils",
+    ],
+}
+
 install_symlink {
     name: "firmware_WCNSS_qcom_cfg.ini_symlink",
     vendor: true,

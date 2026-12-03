@@ -21,6 +21,9 @@ persist.enable.max.pending.buf  u:object_r:camera_prop:s0
 persist.partial.skip            u:object_r:camera_prop:s0
 persist.cam.pp.feat.mask        u:object_r:camera_prop:s0
 
+# Sensor HAL startup
+vendor.sensors.hal_start_retries u:object_r:vendor_sensors_hal_retry_prop:s0 exact int
+
 # WCNSS / WLAN
 wlan.driver.              u:object_r:vendor_wcnss_prop:s0
 vendor.wlan.              u:object_r:vendor_wcnss_prop:s0
