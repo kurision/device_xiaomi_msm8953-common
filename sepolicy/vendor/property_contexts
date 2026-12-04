@@ -20,6 +20,15 @@ cameradaemon.SaveMemAtBoot      u:object_r:camera_prop:s0
 persist.enable.max.pending.buf  u:object_r:camera_prop:s0
 persist.partial.skip            u:object_r:camera_prop:s0
 persist.cam.pp.feat.mask        u:object_r:camera_prop:s0
+# Read by mm-qcamera-daemon on every frame and by the camera provider at
+# start; as default_prop they are denied on user builds and libc logs each
+# lookup.
+camera.cpp.                     u:object_r:camera_prop:s0
+camera.cts.clientname           u:object_r:camera_prop:s0
+cpp.set.clock                   u:object_r:camera_prop:s0
+disable.cpp.power.collapse      u:object_r:camera_prop:s0
+ro.camera.req.fmq.size          u:object_r:camera_prop:s0
+ro.camera.res.fmq.size          u:object_r:camera_prop:s0
 
 # Sensor HAL startup
 vendor.sensors.hal_start_retries u:object_r:vendor_sensors_hal_retry_prop:s0 exact int

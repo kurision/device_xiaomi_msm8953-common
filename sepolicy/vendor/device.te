@@ -1,1 +1,17 @@
 type fingerprint_device, dev_type;
+
+# Vendor services open /dev/diag for Qualcomm debug logging. Only
+# userdebug/eng builds allow it; on user builds they carry on without it.
+dontaudit {
+    cnd
+    hal_audio_default
+    hal_graphics_composer_default
+    hal_imsrtp
+    hal_rcsservice
+    hal_sensors_default
+    ims
+    netmgrd
+    rild
+    sensors
+    vendor_dpmd
+} diag_device:chr_file rw_file_perms;

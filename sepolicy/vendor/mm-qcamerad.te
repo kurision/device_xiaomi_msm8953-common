@@ -14,3 +14,6 @@ allow mm-qcamerad self:qipcrtr_socket create_socket_perms_no_ioctl;
 allow mm-qcamerad sysfs:file r_file_perms;
 # Unset tuning/debug properties, as in hal_camera_default.te
 dontaudit mm-qcamerad default_prop:file r_file_perms;
+# The daemon sets persist.camera.debug.logfile=0 at start. Vendor domains
+# can't set camera_prop, and 0 is the default anyway.
+dontaudit mm-qcamerad property_socket:sock_file write;

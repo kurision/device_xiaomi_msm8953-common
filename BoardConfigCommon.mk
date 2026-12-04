@@ -45,11 +45,6 @@ BOARD_KERNEL_CMDLINE += \
     softlockup_panic=1 \
     hung_task_panic=1
 
-# BRING-UP ONLY: boot permissive until the 6.18 port reaches boot complete.
-# Denials are still logged (permissive=1) so they can be fixed; remove this
-# once the policy is clean. Userdebug init honors it, user builds do not.
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
-
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_KERNEL_PAGESIZE :=  2048
 BOARD_MKBOOTIMG_ARGS := --ramdisk_offset 0x01000000 --tags_offset 0x00000100
