@@ -50,4 +50,9 @@
     
     <!-- Wifi driver supports WPA3 Simultaneous Authentication of Equals (WPA3-SAE) for softap -->
     <bool translatable="false" name="config_wifi_softap_sae_supported">true</bool>
+
+    <!-- The hotspot runs on wlan0 (wcn36xx has one interface), and with
+         connected MAC randomization off the framework never restores the
+         station MAC after a hotspot. Keep the hotspot on the factory MAC. -->
+    <bool translatable="false" name="config_wifi_ap_mac_randomization_supported">false</bool>
 </resources>
