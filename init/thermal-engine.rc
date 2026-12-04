@@ -1,0 +1,9 @@
+# Thermal engine service
+service thermal-engine /vendor/bin/thermal-engine
+    class main
+    user system
+    group system
+    critical
+
+on property:vendor.boot.complete=1
+    start thermal-engine

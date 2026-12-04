@@ -1,1 +1,18 @@
+type thermal_engine, domain;
+type thermal_engine_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(thermal_engine)
+
+# Read thermal zone temperatures and types
+r_dir_file(thermal_engine, sysfs_temperature)
+
+# Read socfs for QCOM tsens and other thermal sensors
+allow thermal_engine sysfs:dir r_dir_perms;
+allow thermal_engine sysfs:file r_file_perms;
+
+# Write to cooling devices (cpufreq, devfreq limits)
+allow thermal_engine sysfs_thermal:dir r_dir_perms;
+allow thermal_engine sysfs_thermal:file rw_file_perms;
+
 set_prop(thermal-engine, thermal_engine_prop)
+
+log(thermal_engine)

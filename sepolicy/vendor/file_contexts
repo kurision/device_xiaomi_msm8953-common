@@ -58,6 +58,9 @@
 # Time
 /(vendor|system/vendor)/bin/timekeep                                          u:object_r:timekeep_exec:s0
 
+# Thermal
+/(vendor|system/vendor)/bin/thermal-engine                                    u:object_r:thermal_engine_exec:s0
+
 # ODM
 /system/vendor/odm(/.*)?                                         u:object_r:vendor_file:s0
 /system/vendor/odm/etc(/.*)?                                     u:object_r:vendor_configs_file:s0

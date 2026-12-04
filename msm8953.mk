@@ -297,7 +297,8 @@ PRODUCT_BOOT_JARS += \
 
 # Thermal
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/thermal-engine.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine.conf
+    $(LOCAL_PATH)/configs/thermal-engine.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine.conf \
+    $(LOCAL_PATH)/init/thermal-engine.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/thermal-engine.rc
 
 # TimeKeep
 PRODUCT_PACKAGES += \
